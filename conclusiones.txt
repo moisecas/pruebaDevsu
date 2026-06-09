@@ -1,0 +1,36 @@
+CONCLUSIONES Y HALLAZGOS
+
+1. Automatizacion E2E
+
+Se automatizo el flujo completo de compra en SauceDemo usando Cypress, Cucumber/Gherkin y Page Object Model.
+El escenario cubre autenticacion, seleccion de dos productos, visualizacion del carrito, formulario de checkout, resumen de compra y confirmacion final.
+
+Hallazgos principales:
+- El sitio SauceDemo expone atributos data-test estables, lo que permite construir selectores mantenibles.
+- La arquitectura POM separa la interaccion de pantallas del lenguaje de negocio definido en el archivo .feature.
+- El archivo Gherkin permite que el flujo sea entendible para perfiles tecnicos y no tecnicos.
+- Se valida la cantidad de productos en el carrito antes de continuar al checkout.
+- La confirmacion final se valida normalizando el texto a mayusculas para cumplir con el enunciado: THANK YOU FOR YOUR ORDER.
+
+2. Automatizacion API
+
+Se automatizo el ciclo CRUD de usuarios en Swagger PetStore con Cypress, Cucumber/Gherkin y una capa de servicio API reutilizable.
+El usuario se genera de forma dinamica con timestamp para evitar conflictos con datos existentes en un ambiente publico.
+
+Hallazgos principales:
+- La API permite crear, consultar, actualizar y eliminar usuarios usando los endpoints /user y /user/{username}.
+- Luego de eliminar el usuario, se valida respuesta 404 para confirmar que el recurso ya no esta disponible.
+- Por tratarse de una API publica y compartida, los datos dinamicos reducen la posibilidad de colisiones entre ejecuciones.
+- La clase PetstoreUserApi centraliza los requests, lo que facilita mantenimiento si cambia la URL base o algun endpoint.
+
+3. Consideraciones finales
+
+La solucion queda organizada en capas:
+- Features: describen el comportamiento en lenguaje Gherkin.
+- Step definitions: conectan el lenguaje de negocio con la automatizacion.
+- Page Objects: encapsulan acciones y validaciones de UI.
+- API Service: encapsula las llamadas REST.
+- Fixtures: separan datos de prueba del codigo.
+
+El proyecto puede ejecutarse completo o por modulo mediante scripts npm.
+La estructura propuesta facilita escalabilidad, mantenimiento y lectura durante la sustentacion tecnica.
